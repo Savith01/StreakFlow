@@ -74,6 +74,8 @@ function loadState() {
   if (saved) {
     try {
       state = JSON.parse(saved);
+      if (typeof state.experience === 'undefined') state.experience = 0;
+      if (typeof state.level === 'undefined') state.level = 1;
     } catch (e) {
       console.error("Failed to parse state", e);
       initializeDefaults();
@@ -91,16 +93,18 @@ function initializeDefaults() {
   const defaultHabit = {
     id: 'habit-default-coding',
     name: 'LEARN_CODING_1H',
-    description: 'Practice programming exercises, watch tutorials, and work on coding tasks for 1 hour.',
+    description: 'Practice daily coding to increase tactical programming levels.',
     duration: 60,
     category: 'Education',
-    hue: 146, // Phosphor Green
+    hue: 180, // Holo Cyan
     createdAt: formatDate(new Date()),
     history: []
   };
 
   state.habits = [defaultHabit];
   state.activeHabitId = defaultHabit.id;
+  state.experience = 0;
+  state.level = 1;
   saveState();
 }
 
@@ -226,7 +230,7 @@ const ACHIEVEMENTS = [
     name: 'Legendary Builder',
     description: 'Reach a 30-day streak.',
     iconSvg: (hue) => `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--rare-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
         <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
         <path d="M4 22h16"></path>
@@ -241,7 +245,7 @@ const ACHIEVEMENTS = [
     name: 'Habit Sage',
     description: 'Reach an elite 90-day streak.',
     iconSvg: (hue) => `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--rare-gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"></path>
         <path d="M3 20h18"></path>
       </svg>
@@ -309,15 +313,18 @@ function updateHabitDetails() {
   const checkInBtn = document.getElementById('check-in-button');
   const statusMsg = document.getElementById('check-in-status');
   const todayStr = formatDate(new Date());
+  const label = checkInBtn.querySelector('.check-in-label');
 
   if (habit.history.includes(todayStr)) {
     checkInBtn.classList.add('completed');
-    statusMsg.textContent = 'LOG_STATUS: SYNCED // SUCCESS';
+    statusMsg.textContent = 'MISSION STATUS: COMPLETED (+100 XP)';
     statusMsg.classList.add('success');
+    if (label) label.textContent = 'MISSION COMPLETE';
   } else {
     checkInBtn.classList.remove('completed');
-    statusMsg.textContent = 'LOG_STATUS: PENDING // TRANSMIT_REQUIRED';
+    statusMsg.textContent = 'MISSION STATUS: ACTIVE // READY';
     statusMsg.classList.remove('success');
+    if (label) label.textContent = 'COMPLETE LOG';
   }
 }
 
@@ -465,18 +472,34 @@ function toggleDateCompletion(dateStr) {
     // Add completion record
     habit.history.push(dateStr);
     
+    // XP Progression
+    state.experience = (state.experience || 0) + 100;
+    const newLevel = Math.floor(state.experience / 1000) + 1;
+    if (newLevel > state.level) {
+      state.level = newLevel;
+      setTimeout(() => {
+        playUnlockSound();
+        alert(`🚀 CHARACTER LEVEL UP! You are now Level ${state.level}!`);
+      }, 500);
+    }
+
     // Trigger celebrations
     confetti.trigger(habit.hue);
     playCheckinSound();
   } else {
     // Remove completion record
     habit.history.splice(index, 1);
+
+    // Subtract XP
+    state.experience = Math.max(0, (state.experience || 0) - 100);
+    state.level = Math.floor(state.experience / 1000) + 1;
   }
 
   saveState();
   updateHabitDetails();
   renderCalendar();
   renderStatsAndAwards();
+  updateXPHUD();
 
   // Evaluate if new achievements unlocked as a result of check-in
   if (isCompleting) {
@@ -572,7 +595,7 @@ function setupEventListeners() {
   document.getElementById('cancel-add-habit').addEventListener('click', closeAddModal);
 
   // Form submission: Create new habit
-  let selectedHue = 146; // default active color preset phosphor green
+  let selectedHue = 180; // default active color preset holo cyan
   
   const colorDots = document.querySelectorAll('.color-dot');
   colorDots.forEach(dot => {
@@ -787,6 +810,26 @@ function setupEventListeners() {
   });
 }
 
+function updateXPHUD() {
+  if (typeof state.experience === 'undefined') state.experience = 0;
+  if (typeof state.level === 'undefined') state.level = 1;
+
+  let rank = 'RECON_CADET';
+  if (state.level >= 20) rank = 'STAR_VANGUARD';
+  else if (state.level >= 10) rank = 'SYSTEM_COMMANDER';
+  else if (state.level >= 5) rank = 'SPACE_PIONEER';
+  else if (state.level >= 2) rank = 'FLIGHT_OFFICER';
+
+  const nextLevelXP = state.level * 1000;
+  const relativeXP = state.experience % 1000;
+  const percentage = (relativeXP / 1000) * 100;
+
+  document.getElementById('player-level').textContent = state.level;
+  document.getElementById('player-rank').textContent = rank;
+  document.getElementById('player-xp-display').textContent = `${state.experience} / ${nextLevelXP} XP`;
+  document.getElementById('player-xp-bar').style.width = `${percentage}%`;
+}
+
 // App Initialization entry
 let initialized = false;
 function init() {
@@ -797,6 +840,7 @@ function init() {
   updateHabitDetails();
   renderCalendar();
   renderStatsAndAwards();
+  updateXPHUD();
   setupEventListeners();
 }
 

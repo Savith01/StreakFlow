@@ -4,16 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StreakFlow | Gamified Streak & Habit Tracker</title>
-  <!-- Google Fonts: Space Mono & Share Tech Mono -->
+  <!-- Google Fonts: Orbitron, Exo 2, Space Grotesk -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-  <!-- CRT Screen overlays for terminal aesthetic -->
-  <div class="screen-overlay scanlines"></div>
-  <div class="screen-overlay noise"></div>
+  <!-- Sci-Fi HUD Screen overlays -->
+  <div class="screen-overlay grid-bg"></div>
   <div class="screen-overlay vignette"></div>
 
   <!-- Canvas for Confetti -->
@@ -28,32 +27,49 @@
       <div class="hud-corner bl"></div>
       <div class="hud-corner br"></div>
 
-      <div class="brand">
-        <div class="logo-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="4 17 10 11 14 15 20 9"></polyline>
-            <polyline points="14 9 20 9 20 15"></polyline>
+      <!-- Left: Player character status -->
+      <div class="character-profile">
+        <div class="avatar-frame">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a5 5 0 0 1 5 5v2a5 5 0 0 1-5 5 5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM20 21a8 8 0 0 0-16 0"></path>
           </svg>
         </div>
-        <div>
-          <h1 class="terminal-title">STREAKFLOW // INTEL_CORE</h1>
-          <span class="terminal-subtitle">SYS_STATUS: ACTIVE [NODE: SF-4091]</span>
+        <div class="character-info">
+          <div class="character-name">PILOT_SAVITH</div>
+          <div class="character-rank" id="player-rank">RECON_CADET</div>
         </div>
       </div>
 
+      <!-- Center: XP progression HUD -->
+      <div class="xp-progression-hud">
+        <div class="level-badge">
+          <span class="lvl-label">LVL</span>
+          <span class="lvl-value" id="player-level">1</span>
+        </div>
+        <div class="xp-bar-container">
+          <div class="xp-bar-metrics">
+            <span class="xp-label">EXPERIENCE_POINTS</span>
+            <span class="xp-value" id="player-xp-display">0 / 1000 XP</span>
+          </div>
+          <div class="xp-bar-track">
+            <div class="xp-bar-fill" id="player-xp-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Actions & Target Controls -->
       <div class="header-actions">
         <div class="habit-selector-wrapper">
-          <span class="control-label">SELECT_GOAL:</span>
           <select id="habit-select" class="custom-select">
             <!-- Dynamically populated -->
           </select>
         </div>
         <button id="add-habit-btn" class="btn btn-primary btn-icon" title="Add new goal">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>NEW_TARGET</span>
+          <span>NEW_MISSION</span>
         </button>
         <button id="settings-btn" class="btn btn-secondary btn-icon-only" title="Settings">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +82,7 @@
 
     <!-- Main Grid -->
     <main class="dashboard-grid">
-      <!-- COLUMN 1: Habit Focus & Log -->
+      <!-- COLUMN 1: Active Mission Focus -->
       <section class="grid-card focus-card">
         <!-- HUD corners -->
         <div class="hud-corner tl"></div>
@@ -77,7 +93,7 @@
         <div class="habit-info">
           <div class="habit-info-header">
             <span class="habit-category" id="habit-category-badge">Education</span>
-            <span class="technical-coords">[LAT: 45.109 / LNG: -122.680]</span>
+            <span class="technical-coords">[EXP_REWARD: +100 XP]</span>
             <div class="habit-actions">
               <button id="edit-habit-btn" class="btn-action" title="Edit goal">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -95,7 +111,7 @@
               </button>
             </div>
           </div>
-          <div class="metadata-id-label">TARGET_ID // <span id="current-habit-id-display">N/A</span></div>
+          <div class="metadata-id-label">MISSION_ID // <span id="current-habit-id-display">N/A</span></div>
           <h2 id="current-habit-title" class="habit-title">Learn Coding</h2>
           <p id="current-habit-desc" class="habit-desc">Practice daily coding for 1 hour to master programming skills.</p>
           <div class="habit-meta">
@@ -110,23 +126,23 @@
         </div>
 
         <div class="check-in-widget">
-          <div class="widget-subtitle">LOG_CYCLE_COMMENCE</div>
+          <div class="widget-subtitle">MISSION_DEPLOYMENT</div>
           <div class="check-in-circle-container">
             <button id="check-in-button" class="check-in-btn">
               <div class="btn-ripple"></div>
               <div class="btn-content">
-                <svg viewBox="0 0 24 24" width="36" height="36" class="icon-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="32" height="32" class="icon-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span class="check-in-label">TRANSMIT_LOG</span>
+                <span class="check-in-label">COMPLETE LOG</span>
               </div>
             </button>
           </div>
-          <div class="status-message" id="check-in-status">LOG_STATUS: PENDING</div>
+          <div class="status-message" id="check-in-status">MISSION STATUS: ACTIVE</div>
         </div>
       </section>
 
-      <!-- COLUMN 2: Calendar Panel -->
+      <!-- COLUMN 2: Mission Log Timeline -->
       <section class="grid-card calendar-card">
         <!-- HUD corners -->
         <div class="hud-corner tl"></div>
@@ -169,17 +185,17 @@
         <div class="calendar-footer">
           <div class="legend-item">
             <span class="legend-dot completed"></span>
-            <span>LOGGED</span>
+            <span>SUCCESS</span>
           </div>
           <div class="legend-item">
             <span class="legend-dot today"></span>
-            <span>SYS_TODAY</span>
+            <span>CURRENT_CYCLE</span>
           </div>
-          <span class="terminal-micro-meta">SYNC_STATE: VERIFIED</span>
+          <span class="terminal-micro-meta">SYNC // SECURE</span>
         </div>
       </section>
 
-      <!-- COLUMN 3: Stats & Awards -->
+      <!-- COLUMN 3: Character Metrics & Awards -->
       <section class="grid-card stats-awards-card">
         <!-- HUD corners -->
         <div class="hud-corner tl"></div>
@@ -188,24 +204,24 @@
         <div class="hud-corner br"></div>
 
         <div class="stats-section">
-          <div class="widget-subtitle">METRIC_EVALUATION_STREAM</div>
-          <h3>SYS_STATISTICS</h3>
+          <div class="widget-subtitle">CHARACTER_PROGRESS_METRICS</div>
+          <h3>CHARACTER_STATS</h3>
           <div class="stats-grid">
             <div class="stat-box">
               <span class="stat-value" id="stat-current-streak">0</span>
-              <span class="stat-label">CURR_STREAK</span>
+              <span class="stat-label">CURRENT_STREAK</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-best-streak">0</span>
-              <span class="stat-label">BEST_STREAK</span>
+              <span class="stat-label">MAX_STREAK</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-total-completed">0</span>
-              <span class="stat-label">CYCLES_LOGGED</span>
+              <span class="stat-label">MISSIONS_COMPLETED</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-completion-rate">0%</span>
-              <span class="stat-label">EFFICIENCY_RATIO</span>
+              <span class="stat-label">COMPLETION_RATE</span>
             </div>
           </div>
           <div class="progress-bar-wrapper">
@@ -216,7 +232,8 @@
         <hr class="card-divider">
 
         <div class="awards-section">
-          <h3>Achievements</h3>
+          <div class="widget-subtitle">UNLOCKED_ACHIEVEMENTS</div>
+          <h3>HOLOGRAM_BADGES</h3>
           <div class="badges-grid" id="badges-container">
             <!-- Dynamically populated -->
           </div>
@@ -236,8 +253,8 @@
 
       <div class="modal-header">
         <div>
-          <h2>CREATE_NEW_TARGET</h2>
-          <span class="modal-subtitle">SYS_ENTRY_SEQ // INIT</span>
+          <h2>NEW MISSION DISPATCH</h2>
+          <span class="modal-subtitle">DEPLOYMENT_SEQUENCE // SETUP</span>
         </div>
         <button class="close-modal-btn" id="close-add-habit">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -248,20 +265,20 @@
       </div>
       <form id="add-habit-form" class="modal-form">
         <div class="form-group">
-          <label for="habit-name">TARGET_IDENTIFIER *</label>
+          <label for="habit-name">MISSION_NAME *</label>
           <input type="text" id="habit-name" required placeholder="e.g. LEARNING_CODING, TACTICAL_EXERCISE">
         </div>
         <div class="form-group">
-          <label for="habit-desc">TARGET_DESCRIPTION</label>
+          <label for="habit-desc">OBJECTIVE_DETAILS</label>
           <input type="text" id="habit-desc" placeholder="e.g. LOGGING_DAILY_COMMITS_1H">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="habit-duration">CYCLE_DURATION (MINS)</label>
+            <label for="habit-duration">LOG_CYCLE (MINS)</label>
             <input type="number" id="habit-duration" value="60" min="1">
           </div>
           <div class="form-group">
-            <label for="habit-category">SECTOR_CATEGORY</label>
+            <label for="habit-category">MISSION_CLASSIFICATION</label>
             <select id="habit-category" class="custom-select">
               <option value="Education">Education</option>
               <option value="Health">Health</option>
@@ -272,18 +289,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label>SPECTRUM_FREQUENCY (THEME)</label>
+          <label>HOLOGRAPHIC_INTERFACE_COLOR</label>
           <div class="color-presets">
-            <button type="button" class="color-dot active" data-color="146" style="background: hsl(146, 45%, 58%);" title="Phosphor Green"></button>
-            <button type="button" class="color-dot" data-color="170" style="background: hsl(170, 35%, 49%);" title="Tactical Cyan"></button>
-            <button type="button" class="color-dot" data-color="120" style="background: hsl(120, 20%, 57%);" title="Military Sage"></button>
-            <button type="button" class="color-dot" data-color="190" style="background: hsl(190, 38%, 48%);" title="Steel Blue-Green"></button>
-            <button type="button" class="color-dot" data-color="90" style="background: hsl(90, 22%, 58%);" title="Olive Drab"></button>
+            <button type="button" class="color-dot active" data-color="180" style="background: hsl(180, 50%, 50%);" title="Holo Cyan"></button>
+            <button type="button" class="color-dot" data-color="146" style="background: hsl(146, 45%, 55%);" title="Phosphor Green"></button>
+            <button type="button" class="color-dot" data-color="195" style="background: hsl(195, 55%, 45%);" title="Deep Teal"></button>
+            <button type="button" class="color-dot" data-color="35" style="background: hsl(35, 60%, 55%);" title="Rare Amber"></button>
+            <button type="button" class="color-dot" data-color="205" style="background: hsl(205, 50%, 55%);" title="Steel Blue"></button>
           </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="cancel-add-habit">ABORT</button>
-          <button type="submit" class="btn btn-primary">INITIALIZE</button>
+          <button type="submit" class="btn btn-primary">CONFIRM DEPLOY</button>
         </div>
       </form>
     </div>
@@ -300,8 +317,8 @@
 
       <div class="modal-header">
         <div>
-          <h2>EDIT_TARGET_PARAMS</h2>
-          <span class="modal-subtitle">SYS_ENTRY_SEQ // EDIT</span>
+          <h2>MODIFY ACTIVE MISSION</h2>
+          <span class="modal-subtitle">MISSION_METRIC_ADJUSTMENT</span>
         </div>
         <button class="close-modal-btn" id="close-edit-habit">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -312,20 +329,20 @@
       </div>
       <form id="edit-habit-form" class="modal-form">
         <div class="form-group">
-          <label for="edit-habit-name">TARGET_IDENTIFIER *</label>
+          <label for="edit-habit-name">MISSION_NAME *</label>
           <input type="text" id="edit-habit-name" required placeholder="e.g. LEARNING_CODING, TACTICAL_EXERCISE">
         </div>
         <div class="form-group">
-          <label for="edit-habit-desc">TARGET_DESCRIPTION</label>
+          <label for="edit-habit-desc">OBJECTIVE_DETAILS</label>
           <input type="text" id="edit-habit-desc" placeholder="e.g. LOGGING_DAILY_COMMITS_1H">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="edit-habit-duration">CYCLE_DURATION (MINS)</label>
+            <label for="edit-habit-duration">LOG_CYCLE (MINS)</label>
             <input type="number" id="edit-habit-duration" min="1">
           </div>
           <div class="form-group">
-            <label for="edit-habit-category">SECTOR_CATEGORY</label>
+            <label for="edit-habit-category">MISSION_CLASSIFICATION</label>
             <select id="edit-habit-category" class="custom-select">
               <option value="Education">Education</option>
               <option value="Health">Health</option>
@@ -336,18 +353,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label>SPECTRUM_FREQUENCY (THEME)</label>
+          <label>HOLOGRAPHIC_INTERFACE_COLOR</label>
           <div class="color-presets">
-            <button type="button" class="color-dot edit-color-dot" data-color="146" style="background: hsl(146, 45%, 58%);" title="Phosphor Green"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="170" style="background: hsl(170, 35%, 49%);" title="Tactical Cyan"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="120" style="background: hsl(120, 20%, 57%);" title="Military Sage"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="190" style="background: hsl(190, 38%, 48%);" title="Steel Blue-Green"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="90" style="background: hsl(90, 22%, 58%);" title="Olive Drab"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="180" style="background: hsl(180, 50%, 50%);" title="Holo Cyan"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="146" style="background: hsl(146, 45%, 55%);" title="Phosphor Green"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="195" style="background: hsl(195, 55%, 45%);" title="Deep Teal"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="35" style="background: hsl(35, 60%, 55%);" title="Rare Amber"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="205" style="background: hsl(205, 50%, 55%);" title="Steel Blue"></button>
           </div>
         </div>
         <div class="modal-actions">
           <button type="button" class="btn btn-secondary" id="cancel-edit-habit">ABORT</button>
-          <button type="submit" class="btn btn-primary">RE_COMPILE</button>
+          <button type="submit" class="btn btn-primary">APPLY REPROGRAM</button>
         </div>
       </form>
     </div>
@@ -364,8 +381,8 @@
 
       <div class="modal-header">
         <div>
-          <h2>SYSTEM_SETTINGS</h2>
-          <span class="modal-subtitle">SYS_CONF // CONTROLS</span>
+          <h2>MISSION CONTROL SYSTEM</h2>
+          <span class="modal-subtitle">SYS_CONFIGURATION // GLOBAL</span>
         </div>
         <button class="close-modal-btn" id="close-settings">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -376,8 +393,8 @@
       </div>
       <div class="settings-content">
         <div class="settings-section">
-          <h3>DATA_MANAGEMENT</h3>
-          <p class="settings-help">Backup active data block to local JSON file or import a saved backup.</p>
+          <h3>DATA_ARCHIVE_INTERFACE</h3>
+          <p class="settings-help">Backup active mission data to a local profile database block or import a profile backup.</p>
           <div class="settings-row">
             <button id="export-data-btn" class="btn btn-secondary btn-icon">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -385,7 +402,7 @@
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
-              <span>EXPORT_DB</span>
+              <span>EXPORT_PROFILE</span>
             </button>
             <button id="import-data-btn" class="btn btn-secondary btn-icon">
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -393,7 +410,7 @@
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>IMPORT_DB</span>
+              <span>IMPORT_PROFILE</span>
             </button>
             <input type="file" id="import-file-input" style="display: none;" accept=".json">
           </div>
@@ -402,9 +419,9 @@
         <hr class="settings-divider">
 
         <div class="settings-section">
-          <h3>DANGER_ZONE</h3>
-          <p class="settings-help">Purge all database tables and reset active profiles. Cannot be undone.</p>
-          <button id="clear-data-btn" class="btn btn-danger w-full">⚠️ PURGE_DATABASE</button>
+          <h3>MISSION_TERMINATION_PROTOCOL</h3>
+          <p class="settings-help">Purge all local character datasets, active missions, and streaks. This process is irreversible.</p>
+          <button id="clear-data-btn" class="btn btn-danger w-full">⚠️ PURGE_CHARACTER_DATA</button>
         </div>
       </div>
     </div>
@@ -421,8 +438,8 @@
 
       <div class="modal-header">
         <div>
-          <h2 id="achievement-modal-title">DECRYPTED_MODULE // DETAILS</h2>
-          <span class="modal-subtitle">SYS_MODULE // STATE_EVAL</span>
+          <h2 id="achievement-modal-title">HOLOGRAM BADGE SPEC</h2>
+          <span class="modal-subtitle">SYS_RECORD // DECRYPT</span>
         </div>
         <button class="close-modal-btn" id="close-achievement">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
