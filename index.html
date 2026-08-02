@@ -4,43 +4,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StreakFlow | Gamified Streak & Habit Tracker</title>
-  <!-- Google Fonts: Outfit -->
+  <!-- Google Fonts: Space Mono & Share Tech Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <!-- CRT Screen overlays for terminal aesthetic -->
+  <div class="screen-overlay scanlines"></div>
+  <div class="screen-overlay noise"></div>
+  <div class="screen-overlay vignette"></div>
+
   <!-- Canvas for Confetti -->
   <canvas id="confetti-canvas"></canvas>
 
   <div class="app-container">
     <!-- Header -->
     <header class="app-header">
+      <!-- HUD corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
       <div class="brand">
         <div class="logo-icon">
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="4 17 10 11 14 15 20 9"></polyline>
+            <polyline points="14 9 20 9 20 15"></polyline>
           </svg>
         </div>
-        <h1>StreakFlow</h1>
+        <div>
+          <h1 class="terminal-title">STREAKFLOW // INTEL_CORE</h1>
+          <span class="terminal-subtitle">SYS_STATUS: ACTIVE [NODE: SF-4091]</span>
+        </div>
       </div>
 
       <div class="header-actions">
         <div class="habit-selector-wrapper">
+          <span class="control-label">SELECT_GOAL:</span>
           <select id="habit-select" class="custom-select">
             <!-- Dynamically populated -->
           </select>
         </div>
         <button id="add-habit-btn" class="btn btn-primary btn-icon" title="Add new goal">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
-          <span>New Goal</span>
+          <span>NEW_TARGET</span>
         </button>
         <button id="settings-btn" class="btn btn-secondary btn-icon-only" title="Settings">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
             <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
@@ -52,18 +68,25 @@
     <main class="dashboard-grid">
       <!-- COLUMN 1: Habit Focus & Log -->
       <section class="grid-card focus-card">
+        <!-- HUD corners -->
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+
         <div class="habit-info">
           <div class="habit-info-header">
             <span class="habit-category" id="habit-category-badge">Education</span>
+            <span class="technical-coords">[LAT: 45.109 / LNG: -122.680]</span>
             <div class="habit-actions">
               <button id="edit-habit-btn" class="btn-action" title="Edit goal">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                   <path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                 </svg>
               </button>
               <button id="delete-habit-btn" class="btn-action btn-action-danger" title="Delete goal">
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="3 6 5 6 21 6"></polyline>
                   <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
                   <line x1="10" y1="11" x2="10" y2="17"></line>
@@ -72,11 +95,12 @@
               </button>
             </div>
           </div>
+          <div class="metadata-id-label">TARGET_ID // <span id="current-habit-id-display">N/A</span></div>
           <h2 id="current-habit-title" class="habit-title">Learn Coding</h2>
           <p id="current-habit-desc" class="habit-desc">Practice daily coding for 1 hour to master programming skills.</p>
           <div class="habit-meta">
             <span class="meta-item">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="10"></circle>
                 <polyline points="12 6 12 12 16 14"></polyline>
               </svg>
@@ -86,33 +110,42 @@
         </div>
 
         <div class="check-in-widget">
-          <h3>Daily Check-in</h3>
+          <div class="widget-subtitle">LOG_CYCLE_COMMENCE</div>
           <div class="check-in-circle-container">
             <button id="check-in-button" class="check-in-btn">
               <div class="btn-ripple"></div>
               <div class="btn-content">
-                <svg viewBox="0 0 24 24" width="48" height="48" class="icon-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="36" height="36" class="icon-check" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
                   <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                <span class="check-in-label">Log Today</span>
+                <span class="check-in-label">TRANSMIT_LOG</span>
               </div>
             </button>
           </div>
-          <div class="status-message" id="check-in-status">Pending today's check-in</div>
+          <div class="status-message" id="check-in-status">LOG_STATUS: PENDING</div>
         </div>
       </section>
 
       <!-- COLUMN 2: Calendar Panel -->
       <section class="grid-card calendar-card">
+        <!-- HUD corners -->
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+
         <div class="calendar-header">
           <button id="prev-month-btn" class="btn btn-secondary btn-icon-only" title="Previous Month">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="15 18 9 12 15 6"></polyline>
             </svg>
           </button>
-          <h2 id="calendar-month-year" class="month-title">June 2026</h2>
+          <div class="calendar-title-wrapper">
+            <div class="widget-subtitle">TIMELINE_MATRIX // MONTHLY</div>
+            <h2 id="calendar-month-year" class="month-title">June 2026</h2>
+          </div>
           <button id="next-month-btn" class="btn btn-secondary btn-icon-only" title="Next Month">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
           </button>
@@ -120,13 +153,13 @@
 
         <div class="calendar-body">
           <div class="weekdays-grid">
-            <div>Mon</div>
-            <div>Tue</div>
-            <div>Wed</div>
-            <div>Thu</div>
-            <div>Fri</div>
-            <div>Sat</div>
-            <div>Sun</div>
+            <div>MON</div>
+            <div>TUE</div>
+            <div>WED</div>
+            <div>THU</div>
+            <div>FRI</div>
+            <div>SAT</div>
+            <div>SUN</div>
           </div>
           <div id="calendar-days-grid" class="days-grid">
             <!-- Dynamically populated -->
@@ -136,35 +169,43 @@
         <div class="calendar-footer">
           <div class="legend-item">
             <span class="legend-dot completed"></span>
-            <span>Completed</span>
+            <span>LOGGED</span>
           </div>
           <div class="legend-item">
             <span class="legend-dot today"></span>
-            <span>Today</span>
+            <span>SYS_TODAY</span>
           </div>
+          <span class="terminal-micro-meta">SYNC_STATE: VERIFIED</span>
         </div>
       </section>
 
       <!-- COLUMN 3: Stats & Awards -->
       <section class="grid-card stats-awards-card">
+        <!-- HUD corners -->
+        <div class="hud-corner tl"></div>
+        <div class="hud-corner tr"></div>
+        <div class="hud-corner bl"></div>
+        <div class="hud-corner br"></div>
+
         <div class="stats-section">
-          <h3>Activity Stats</h3>
+          <div class="widget-subtitle">METRIC_EVALUATION_STREAM</div>
+          <h3>SYS_STATISTICS</h3>
           <div class="stats-grid">
             <div class="stat-box">
               <span class="stat-value" id="stat-current-streak">0</span>
-              <span class="stat-label">Current Streak</span>
+              <span class="stat-label">CURR_STREAK</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-best-streak">0</span>
-              <span class="stat-label">Longest Streak</span>
+              <span class="stat-label">BEST_STREAK</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-total-completed">0</span>
-              <span class="stat-label">Total Days</span>
+              <span class="stat-label">CYCLES_LOGGED</span>
             </div>
             <div class="stat-box">
               <span class="stat-value" id="stat-completion-rate">0%</span>
-              <span class="stat-label">Completion</span>
+              <span class="stat-label">EFFICIENCY_RATIO</span>
             </div>
           </div>
           <div class="progress-bar-wrapper">
@@ -187,10 +228,19 @@
   <!-- MODAL: ADD GOAL -->
   <div class="modal-overlay" id="add-habit-modal">
     <div class="modal-card">
+      <!-- HUD corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
       <div class="modal-header">
-        <h2>Create New Goal</h2>
+        <div>
+          <h2>CREATE_NEW_TARGET</h2>
+          <span class="modal-subtitle">SYS_ENTRY_SEQ // INIT</span>
+        </div>
         <button class="close-modal-btn" id="close-add-habit">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -198,20 +248,20 @@
       </div>
       <form id="add-habit-form" class="modal-form">
         <div class="form-group">
-          <label for="habit-name">Goal Name *</label>
-          <input type="text" id="habit-name" required placeholder="e.g. Learn Coding, Workout, Read Books">
+          <label for="habit-name">TARGET_IDENTIFIER *</label>
+          <input type="text" id="habit-name" required placeholder="e.g. LEARNING_CODING, TACTICAL_EXERCISE">
         </div>
         <div class="form-group">
-          <label for="habit-desc">Description</label>
-          <input type="text" id="habit-desc" placeholder="e.g. Practice javascript 1h daily">
+          <label for="habit-desc">TARGET_DESCRIPTION</label>
+          <input type="text" id="habit-desc" placeholder="e.g. LOGGING_DAILY_COMMITS_1H">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="habit-duration">Daily Duration (mins)</label>
+            <label for="habit-duration">CYCLE_DURATION (MINS)</label>
             <input type="number" id="habit-duration" value="60" min="1">
           </div>
           <div class="form-group">
-            <label for="habit-category">Category</label>
+            <label for="habit-category">SECTOR_CATEGORY</label>
             <select id="habit-category" class="custom-select">
               <option value="Education">Education</option>
               <option value="Health">Health</option>
@@ -222,18 +272,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Theme Color</label>
+          <label>SPECTRUM_FREQUENCY (THEME)</label>
           <div class="color-presets">
-            <button type="button" class="color-dot active" data-color="12" style="background: hsl(12, 85%, 55%);" title="Flame Orange"></button>
-            <button type="button" class="color-dot" data-color="142" style="background: hsl(142, 70%, 45%);" title="Emerald Green"></button>
-            <button type="button" class="color-dot" data-color="217" style="background: hsl(217, 90%, 55%);" title="Neon Blue"></button>
-            <button type="button" class="color-dot" data-color="270" style="background: hsl(270, 75%, 60%);" title="Electric Violet"></button>
-            <button type="button" class="color-dot" data-color="330" style="background: hsl(330, 80%, 55%);" title="Hot Pink"></button>
+            <button type="button" class="color-dot active" data-color="146" style="background: hsl(146, 45%, 58%);" title="Phosphor Green"></button>
+            <button type="button" class="color-dot" data-color="170" style="background: hsl(170, 35%, 49%);" title="Tactical Cyan"></button>
+            <button type="button" class="color-dot" data-color="120" style="background: hsl(120, 20%, 57%);" title="Military Sage"></button>
+            <button type="button" class="color-dot" data-color="190" style="background: hsl(190, 38%, 48%);" title="Steel Blue-Green"></button>
+            <button type="button" class="color-dot" data-color="90" style="background: hsl(90, 22%, 58%);" title="Olive Drab"></button>
           </div>
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="cancel-add-habit">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Goal</button>
+          <button type="button" class="btn btn-secondary" id="cancel-add-habit">ABORT</button>
+          <button type="submit" class="btn btn-primary">INITIALIZE</button>
         </div>
       </form>
     </div>
@@ -242,10 +292,19 @@
   <!-- MODAL: EDIT GOAL -->
   <div class="modal-overlay" id="edit-habit-modal">
     <div class="modal-card">
+      <!-- HUD corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
       <div class="modal-header">
-        <h2>Edit Goal</h2>
+        <div>
+          <h2>EDIT_TARGET_PARAMS</h2>
+          <span class="modal-subtitle">SYS_ENTRY_SEQ // EDIT</span>
+        </div>
         <button class="close-modal-btn" id="close-edit-habit">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -253,20 +312,20 @@
       </div>
       <form id="edit-habit-form" class="modal-form">
         <div class="form-group">
-          <label for="edit-habit-name">Goal Name *</label>
-          <input type="text" id="edit-habit-name" required placeholder="e.g. Learn Coding, Workout, Read Books">
+          <label for="edit-habit-name">TARGET_IDENTIFIER *</label>
+          <input type="text" id="edit-habit-name" required placeholder="e.g. LEARNING_CODING, TACTICAL_EXERCISE">
         </div>
         <div class="form-group">
-          <label for="edit-habit-desc">Description</label>
-          <input type="text" id="edit-habit-desc" placeholder="e.g. Practice javascript 1h daily">
+          <label for="edit-habit-desc">TARGET_DESCRIPTION</label>
+          <input type="text" id="edit-habit-desc" placeholder="e.g. LOGGING_DAILY_COMMITS_1H">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="edit-habit-duration">Daily Duration (mins)</label>
+            <label for="edit-habit-duration">CYCLE_DURATION (MINS)</label>
             <input type="number" id="edit-habit-duration" min="1">
           </div>
           <div class="form-group">
-            <label for="edit-habit-category">Category</label>
+            <label for="edit-habit-category">SECTOR_CATEGORY</label>
             <select id="edit-habit-category" class="custom-select">
               <option value="Education">Education</option>
               <option value="Health">Health</option>
@@ -277,18 +336,18 @@
           </div>
         </div>
         <div class="form-group">
-          <label>Theme Color</label>
+          <label>SPECTRUM_FREQUENCY (THEME)</label>
           <div class="color-presets">
-            <button type="button" class="color-dot edit-color-dot" data-color="12" style="background: hsl(12, 85%, 55%);" title="Flame Orange"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="142" style="background: hsl(142, 70%, 45%);" title="Emerald Green"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="217" style="background: hsl(217, 90%, 55%);" title="Neon Blue"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="270" style="background: hsl(270, 75%, 60%);" title="Electric Violet"></button>
-            <button type="button" class="color-dot edit-color-dot" data-color="330" style="background: hsl(330, 80%, 55%);" title="Hot Pink"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="146" style="background: hsl(146, 45%, 58%);" title="Phosphor Green"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="170" style="background: hsl(170, 35%, 49%);" title="Tactical Cyan"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="120" style="background: hsl(120, 20%, 57%);" title="Military Sage"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="190" style="background: hsl(190, 38%, 48%);" title="Steel Blue-Green"></button>
+            <button type="button" class="color-dot edit-color-dot" data-color="90" style="background: hsl(90, 22%, 58%);" title="Olive Drab"></button>
           </div>
         </div>
         <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="cancel-edit-habit">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-secondary" id="cancel-edit-habit">ABORT</button>
+          <button type="submit" class="btn btn-primary">RE_COMPILE</button>
         </div>
       </form>
     </div>
@@ -297,37 +356,44 @@
   <!-- MODAL: SETTINGS -->
   <div class="modal-overlay" id="settings-modal">
     <div class="modal-card">
+      <!-- HUD corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
       <div class="modal-header">
-        <h2>App Settings</h2>
+        <div>
+          <h2>SYSTEM_SETTINGS</h2>
+          <span class="modal-subtitle">SYS_CONF // CONTROLS</span>
+        </div>
         <button class="close-modal-btn" id="close-settings">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
       <div class="settings-content">
-
-
         <div class="settings-section">
-          <h3>Data Management</h3>
-          <p class="settings-help">Export your streak data as JSON or import a previously exported file.</p>
+          <h3>DATA_MANAGEMENT</h3>
+          <p class="settings-help">Backup active data block to local JSON file or import a saved backup.</p>
           <div class="settings-row">
             <button id="export-data-btn" class="btn btn-secondary btn-icon">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="17 8 12 3 7 8"></polyline>
                 <line x1="12" y1="3" x2="12" y2="15"></line>
               </svg>
-              <span>Export Data</span>
+              <span>EXPORT_DB</span>
             </button>
             <button id="import-data-btn" class="btn btn-secondary btn-icon">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                 <polyline points="7 10 12 15 17 10"></polyline>
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
-              <span>Import Data</span>
+              <span>IMPORT_DB</span>
             </button>
             <input type="file" id="import-file-input" style="display: none;" accept=".json">
           </div>
@@ -336,9 +402,9 @@
         <hr class="settings-divider">
 
         <div class="settings-section">
-          <h3>Danger Zone</h3>
-          <p class="settings-help">Permanently delete all habits and streak records. This cannot be undone.</p>
-          <button id="clear-data-btn" class="btn btn-danger w-full">⚠️ Reset All Data</button>
+          <h3>DANGER_ZONE</h3>
+          <p class="settings-help">Purge all database tables and reset active profiles. Cannot be undone.</p>
+          <button id="clear-data-btn" class="btn btn-danger w-full">⚠️ PURGE_DATABASE</button>
         </div>
       </div>
     </div>
@@ -347,10 +413,19 @@
   <!-- MODAL: ACHIEVEMENT DETAILS / CELEBRATION -->
   <div class="modal-overlay" id="achievement-modal">
     <div class="modal-card celebration-card">
+      <!-- HUD corners -->
+      <div class="hud-corner tl"></div>
+      <div class="hud-corner tr"></div>
+      <div class="hud-corner bl"></div>
+      <div class="hud-corner br"></div>
+
       <div class="modal-header">
-        <h2 id="achievement-modal-title">Achievement Detail</h2>
+        <div>
+          <h2 id="achievement-modal-title">DECRYPTED_MODULE // DETAILS</h2>
+          <span class="modal-subtitle">SYS_MODULE // STATE_EVAL</span>
+        </div>
         <button class="close-modal-btn" id="close-achievement">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>

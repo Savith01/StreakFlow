@@ -90,11 +90,11 @@ function saveState() {
 function initializeDefaults() {
   const defaultHabit = {
     id: 'habit-default-coding',
-    name: 'Learn Coding 1h',
+    name: 'LEARN_CODING_1H',
     description: 'Practice programming exercises, watch tutorials, and work on coding tasks for 1 hour.',
     duration: 60,
     category: 'Education',
-    hue: 217, // Neon Blue
+    hue: 146, // Phosphor Green
     createdAt: formatDate(new Date()),
     history: []
   };
@@ -300,6 +300,7 @@ function updateHabitDetails() {
   document.getElementById('current-habit-title').textContent = habit.name;
   document.getElementById('current-habit-desc').textContent = habit.description || 'No description provided.';
   document.getElementById('current-habit-duration').textContent = `${habit.duration} mins / day`;
+  document.getElementById('current-habit-id-display').textContent = habit.id.toUpperCase();
   
   const categoryBadge = document.getElementById('habit-category-badge');
   categoryBadge.textContent = habit.category;
@@ -311,11 +312,11 @@ function updateHabitDetails() {
 
   if (habit.history.includes(todayStr)) {
     checkInBtn.classList.add('completed');
-    statusMsg.textContent = 'Great job! Checked-in for today.';
+    statusMsg.textContent = 'LOG_STATUS: SYNCED // SUCCESS';
     statusMsg.classList.add('success');
   } else {
     checkInBtn.classList.remove('completed');
-    statusMsg.textContent = "Pending today's check-in";
+    statusMsg.textContent = 'LOG_STATUS: PENDING // TRANSMIT_REQUIRED';
     statusMsg.classList.remove('success');
   }
 }
@@ -356,9 +357,9 @@ function renderStatsAndAwards() {
 // Show achievement details inside modal
 function showAchievementDetail(ach, isUnlocked) {
   const habit = getActiveHabit();
-  const hue = habit ? habit.hue : 12;
+  const hue = habit ? habit.hue : 146;
 
-  document.getElementById('achievement-modal-title').textContent = isUnlocked ? 'Achievement Unlocked! 🎉' : 'Achievement Lock Details';
+  document.getElementById('achievement-modal-title').textContent = isUnlocked ? 'DECRYPTED_MODULE // SUCCESS' : 'ACCESS_RESTRICTED // ENCRYPTED';
   
   const container = document.getElementById('achievement-modal-badge-container');
   container.innerHTML = ach.iconSvg(hue);
@@ -367,7 +368,7 @@ function showAchievementDetail(ach, isUnlocked) {
   document.getElementById('achievement-modal-desc').textContent = ach.description;
   
   const statusBadge = document.getElementById('achievement-modal-status');
-  statusBadge.textContent = isUnlocked ? 'Completed' : 'Locked';
+  statusBadge.textContent = isUnlocked ? 'DECRYPTED' : 'ENCRYPTED';
   if (isUnlocked) {
     statusBadge.classList.add('unlocked');
   } else {
@@ -571,7 +572,7 @@ function setupEventListeners() {
   document.getElementById('cancel-add-habit').addEventListener('click', closeAddModal);
 
   // Form submission: Create new habit
-  let selectedHue = 12; // default active color preset orange
+  let selectedHue = 146; // default active color preset phosphor green
   
   const colorDots = document.querySelectorAll('.color-dot');
   colorDots.forEach(dot => {
