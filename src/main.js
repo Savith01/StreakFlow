@@ -76,6 +76,7 @@ function loadState() {
       state = JSON.parse(saved);
       if (typeof state.experience === 'undefined') state.experience = 0;
       if (typeof state.level === 'undefined') state.level = 1;
+      if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON_PILOT';
     } catch (e) {
       console.error("Failed to parse state", e);
       initializeDefaults();
@@ -105,6 +106,7 @@ function initializeDefaults() {
   state.activeHabitId = defaultHabit.id;
   state.experience = 0;
   state.level = 1;
+  state.pilotName = 'RECON_PILOT';
   saveState();
 }
 
@@ -640,11 +642,19 @@ function setupEventListeners() {
   // Modal Settings
   const settingsModal = document.getElementById('settings-modal');
   document.getElementById('settings-btn').addEventListener('click', () => {
+    document.getElementById('settings-pilot-name').value = state.pilotName || '';
     settingsModal.classList.add('active');
   });
   
   document.getElementById('close-settings').addEventListener('click', () => {
     settingsModal.classList.remove('active');
+  });
+
+  // Pilot callsign dynamic config
+  document.getElementById('settings-pilot-name').addEventListener('input', (e) => {
+    state.pilotName = e.target.value.trim() || 'RECON_PILOT';
+    saveState();
+    updateXPHUD();
   });
 
 
@@ -813,6 +823,7 @@ function setupEventListeners() {
 function updateXPHUD() {
   if (typeof state.experience === 'undefined') state.experience = 0;
   if (typeof state.level === 'undefined') state.level = 1;
+  if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON_PILOT';
 
   let rank = 'RECON_CADET';
   if (state.level >= 20) rank = 'STAR_VANGUARD';
@@ -828,6 +839,11 @@ function updateXPHUD() {
   document.getElementById('player-rank').textContent = rank;
   document.getElementById('player-xp-display').textContent = `${state.experience} / ${nextLevelXP} XP`;
   document.getElementById('player-xp-bar').style.width = `${percentage}%`;
+  
+  const pilotLabel = document.querySelector('.character-name');
+  if (pilotLabel) {
+    pilotLabel.textContent = state.pilotName.toUpperCase();
+  }
 }
 
 // App Initialization entry
