@@ -623,48 +623,7 @@ function setupEventListeners() {
     settingsModal.classList.remove('active');
   });
 
-  // Load Mock Data
-  document.getElementById('load-demo-btn').addEventListener('click', () => {
-    if (confirm("Are you sure? This will replace your active habit with a 10-day test run!")) {
-      const today = new Date();
-      const mockHistory = [];
-      
-      // Complete yesterday and go back 10 days
-      for (let i = 1; i <= 10; i++) {
-        const d = new Date();
-        d.setDate(today.getDate() - i);
-        mockHistory.push(formatDate(d));
-      }
-      
-      const demoHabit = {
-        id: 'habit-demo-coding',
-        name: 'Learn Coding 1h',
-        description: 'Demonstration habit setup. Yesterday was completed, giving you a 10-day streak. Check in today to claim a milestone award!',
-        duration: 60,
-        category: 'Education',
-        hue: 142, // emerald green
-        createdAt: formatDate(new Date(today.getTime() - 12 * 24 * 60 * 60 * 1000)), // created 12 days ago
-        history: mockHistory
-      };
 
-      // Replace or insert
-      const idx = state.habits.findIndex(h => h.id === 'habit-demo-coding');
-      if (idx !== -1) {
-        state.habits[idx] = demoHabit;
-      } else {
-        state.habits.push(demoHabit);
-      }
-      state.activeHabitId = demoHabit.id;
-
-      saveState();
-      populateHabitsList();
-      switchActiveHabit(demoHabit.id);
-      
-      settingsModal.classList.remove('active');
-      confetti.trigger(demoHabit.hue);
-      playUnlockSound();
-    }
-  });
 
   // Export Data JSON
   document.getElementById('export-data-btn').addEventListener('click', () => {
