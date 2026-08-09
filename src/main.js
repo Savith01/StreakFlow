@@ -76,7 +76,7 @@ function loadState() {
       state = JSON.parse(saved);
       if (typeof state.experience === 'undefined') state.experience = 0;
       if (typeof state.level === 'undefined') state.level = 1;
-      if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON_PILOT';
+      if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON';
     } catch (e) {
       console.error("Failed to parse state", e);
       initializeDefaults();
@@ -106,7 +106,7 @@ function initializeDefaults() {
   state.activeHabitId = defaultHabit.id;
   state.experience = 0;
   state.level = 1;
-  state.pilotName = 'RECON_PILOT';
+  state.pilotName = 'RECON';
   saveState();
 }
 
@@ -652,7 +652,7 @@ function setupEventListeners() {
 
   // Pilot callsign dynamic config
   document.getElementById('settings-pilot-name').addEventListener('input', (e) => {
-    state.pilotName = e.target.value.trim() || 'RECON_PILOT';
+    state.pilotName = e.target.value.trim() || 'RECON';
     saveState();
     updateXPHUD();
   });
@@ -823,7 +823,7 @@ function setupEventListeners() {
 function updateXPHUD() {
   if (typeof state.experience === 'undefined') state.experience = 0;
   if (typeof state.level === 'undefined') state.level = 1;
-  if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON_PILOT';
+  if (typeof state.pilotName === 'undefined') state.pilotName = 'RECON';
 
   let rank = 'RECON_CADET';
   if (state.level >= 20) rank = 'STAR_VANGUARD';
